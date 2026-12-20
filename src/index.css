@@ -112,6 +112,8 @@
   font-weight: 600;
   padding: 7px 4px;
   border: 1px solid #fff;
+  text-align: center;
+  vertical-align: middle;
 }
 .inv-table td {
   border: 1px solid #b9c5dc;
