@@ -117,7 +117,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800">
+    <div className="min-h-screen overflow-x-hidden bg-slate-100 text-slate-800">
       <Header businessName={BUSINESS_CONFIG.name} invoiceNo={invoiceNo} />
 
       {/* Mobile / Tablet view switcher */}
@@ -148,8 +148,10 @@ export function App() {
         </div>
       </div>
 
-      <main className="grid w-full gap-6 px-4 pb-28 pt-4 sm:px-6 sm:pt-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:px-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,620px)]">
-        <section className={`space-y-5 ${mobileTab === 'form' ? 'block' : 'hidden lg:block'}`}>
+      <main className="grid w-full min-w-0 grid-cols-1 gap-6 px-3 pb-28 pt-4 sm:px-6 sm:pt-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:px-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,620px)]">
+        <section
+          className={`min-w-0 space-y-5 ${mobileTab === 'form' ? 'block' : 'hidden lg:block'}`}
+        >
           <CustomerForm
             name={customerName}
             address={customerAddress}
@@ -180,7 +182,7 @@ export function App() {
         </section>
 
         <aside
-          className={`lg:sticky lg:top-4 lg:self-start ${
+          className={`min-w-0 lg:sticky lg:top-4 lg:self-start ${
             mobileTab === 'preview' ? 'block' : 'hidden lg:block'
           }`}
         >

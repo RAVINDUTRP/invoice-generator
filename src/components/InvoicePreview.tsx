@@ -47,15 +47,22 @@ export const InvoicePreview = forwardRef<HTMLDivElement, InvoicePreviewProps>(
       if (!box) return;
 
       const updateScale = () => {
-        if (box.clientWidth > 0) {
-          setScale(Math.min(1, box.clientWidth / INV_W));
+        const w = box.clientWidth;
+        if (w > 0) {
+          setScale(Math.min(1, w / INV_W));
         }
       };
 
       updateScale();
+      const raf = requestAnimationFrame(updateScale);
       const observer = new ResizeObserver(updateScale);
       observer.observe(box);
-      return () => observer.disconnect();
+      window.addEventListener('resize', updateScale);
+      return () => {
+        cancelAnimationFrame(raf);
+        observer.disconnect();
+        window.removeEventListener('resize', updateScale);
+      };
     }, [visible]);
 
     useEffect(() => {
@@ -69,7 +76,7 @@ export const InvoicePreview = forwardRef<HTMLDivElement, InvoicePreviewProps>(
     const trimmedAddress = customerAddress.trim();
 
     return (
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5">
+      <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 shadow-sm sm:p-5">
         <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-navy/10 text-navy">
