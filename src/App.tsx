@@ -116,7 +116,7 @@ export function App() {
 
       {/* Mobile / Tablet view switcher */}
       <div className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 px-4 py-2 backdrop-blur lg:hidden">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+        <div className="grid w-full grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
           <button
             type="button"
             onClick={() => setMobileTab('form')}
@@ -142,7 +142,7 @@ export function App() {
         </div>
       </div>
 
-      <main className="mx-auto grid max-w-6xl gap-6 px-4 pb-32 pt-4 sm:pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,580px)]">
+      <main className="grid w-full gap-6 px-4 pb-28 pt-4 sm:px-6 sm:pt-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:px-8 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,620px)]">
         <section className={`space-y-5 ${mobileTab === 'form' ? 'block' : 'hidden lg:block'}`}>
           <CustomerForm
             name={customerName}
