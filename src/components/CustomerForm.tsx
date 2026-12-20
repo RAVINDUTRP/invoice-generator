@@ -52,7 +52,7 @@ export function CustomerForm({
             autoComplete="off"
             value={name}
             onChange={(e) => onNameChange(e.target.value)}
-            placeholder="e.g. සී / ස කොළමැදිරිය සර්වෝදය ශ්‍රමදාන සමිතිය"
+            placeholder="e.g. ABC Trading (Pvt) Ltd"
             className={inputCls}
           />
         </label>
