@@ -18,18 +18,28 @@ function writeNext(n: number): void {
   }
 }
 
-function formatNumber(n: number): string {
+export function formatInvoiceNumber(n: number): string {
   return String(n).padStart(4, '0');
 }
 
 export function getNextInvoiceNumber(): string {
-  return formatNumber(readNext());
+  return formatInvoiceNumber(readNext());
 }
 
-export function issueInvoiceNumber(): string {
-  const current = readNext();
+export function setNextInvoiceNumber(raw: string): void {
+  const digits = raw.replace(/\D/g, '');
+  if (!digits) return;
+  const parsed = parseInt(digits, 10);
+  if (Number.isFinite(parsed) && parsed >= 1) {
+    writeNext(parsed);
+  }
+}
+
+export function issueInvoiceNumber(currentRaw?: string): string {
+  const digits = (currentRaw ?? '').replace(/\D/g, '');
+  const current = digits ? Math.max(1, parseInt(digits, 10)) : readNext();
   writeNext(current + 1);
-  return formatNumber(current);
+  return formatInvoiceNumber(current);
 }
 
 export function revertInvoiceNumber(issued: string): void {

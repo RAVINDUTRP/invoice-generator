@@ -10,6 +10,7 @@ import {
   getNextInvoiceNumber,
   issueInvoiceNumber,
   revertInvoiceNumber,
+  setNextInvoiceNumber,
 } from './utils/counter';
 import {
   MAX_ITEMS,
@@ -83,13 +84,18 @@ export function App() {
     setItems([createEmptyItem()]);
   };
 
+  const handleInvoiceNoChange = (value: string) => {
+    setInvoiceNo(value);
+    setNextInvoiceNumber(value);
+  };
+
   const handleDownload = async () => {
     if (busy || !invoiceRef.current) return;
     setBusy(true);
     let issued: string | null = null;
 
     try {
-      issued = issueInvoiceNumber();
+      issued = issueInvoiceNumber(invoiceNo);
       setInvoiceNo(issued);
 
       // Wait one tick so the issued number renders in the preview DOM before cloning
@@ -152,6 +158,7 @@ export function App() {
             onNameChange={setCustomerName}
             onAddressChange={setCustomerAddress}
             onDateChange={setDate}
+            onInvoiceNoChange={handleInvoiceNoChange}
             onClear={handleClear}
           />
 
