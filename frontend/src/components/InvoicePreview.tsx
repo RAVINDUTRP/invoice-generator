@@ -1,0 +1,200 @@
+import { forwardRef, useEffect, useRef, useState } from 'react';
+import type { BusinessConfig, InvoiceItem } from '../types/invoice';
+import { INV_H, INV_W, MIN_ROWS, amountOf, fmt, fmtDate, pad2 } from '../utils/format';
+
+interface InvoicePreviewProps {
+  biz: BusinessConfig;
+  invoiceNo: string;
+  date: string;
+  customerName: string;
+  customerAddress: string;
+  filledItems: InvoiceItem[];
+  total: number;
+  visible?: boolean;
+  onOverflowChange: (overflow: boolean) => void;
+}
+
+export const InvoicePreview = forwardRef<HTMLDivElement, InvoicePreviewProps>(
+  function InvoicePreview(
+    {
+      biz,
+      invoiceNo,
+      date,
+      customerName,
+      customerAddress,
+      filledItems,
+      total,
+      visible = true,
+      onOverflowChange,
+    },
+    ref,
+  ) {
+    const boxRef = useRef<HTMLDivElement>(null);
+    const invRef = useRef<HTMLDivElement | null>(null);
+    const [scale, setScale] = useState(1);
+
+    const setInvoiceRef = (node: HTMLDivElement | null) => {
+      invRef.current = node;
+      if (typeof ref === 'function') {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    };
+
+    useEffect(() => {
+      const box = boxRef.current;
+      if (!box) return;
+
+      const updateScale = () => {
+        if (box.clientWidth > 0) {
+          setScale(Math.min(1, box.clientWidth / INV_W));
+        }
+      };
+
+      updateScale();
+      const observer = new ResizeObserver(updateScale);
+      observer.observe(box);
+      return () => observer.disconnect();
+    }, [visible]);
+
+    useEffect(() => {
+      const inv = invRef.current;
+      if (!inv) return;
+      onOverflowChange(inv.scrollHeight > inv.clientHeight + 1);
+    }, [customerName, customerAddress, date, filledItems, invoiceNo, onOverflowChange]);
+
+    const rowCount = Math.max(MIN_ROWS, filledItems.length);
+    const trimmedName = customerName.trim();
+    const trimmedAddress = customerAddress.trim();
+
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-semibold text-navy">Preview</h2>
+          <span className="text-xs text-slate-500">A5 · 148 × 210 mm</span>
+        </div>
+
+        <div
+          ref={boxRef}
+          className="preview-box rounded-md ring-1 ring-slate-200"
+          style={{ height: `${INV_H * scale}px` }}
+        >
+          <div
+            className="preview-scaler"
+            style={{ transform: `scale(${scale})` }}
+          >
+            <div ref={setInvoiceRef} className="inv">
+              <div className="inv-head">
+                <div className="inv-top">
+                  <img className="inv-logo" src="/static/img/logo.png" alt={biz.name} />
+                  <div className="inv-brand">
+                    <h2>{biz.name}</h2>
+                    <p>{biz.tagline}</p>
+                  </div>
+                </div>
+                <div className="inv-title-row">
+                  <div className="inv-title">INVOICE</div>
+                  <div className="inv-meta">
+                    <div>
+                      INVOICE NO : <b>#{invoiceNo}</b>
+                    </div>
+                    <div>
+                      DATE: <b>{fmtDate(date)}</b>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="inv-stripe" />
+
+              <div className="inv-body">
+                <div className="inv-billto">BILL TO:</div>
+                <div className="inv-line">
+                  Customer Name:{' '}
+                  <span className={`inv-val inv-name ${!trimmedName ? 'inv-blank' : ''}`}>
+                    {trimmedName}
+                  </span>
+                </div>
+                <div className="inv-line">
+                  Contact / Address:{' '}
+                  <span className={`inv-val ${!trimmedAddress ? 'inv-blank' : ''}`}>
+                    {trimmedAddress}
+                  </span>
+                </div>
+
+                <table className="inv-table">
+                  <colgroup>
+                    <col style={{ width: '34px' }} />
+                    <col />
+                    <col style={{ width: '44px' }} />
+                    <col style={{ width: '84px' }} />
+                    <col style={{ width: '92px' }} />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>DESCRIPTION</th>
+                      <th>QTY</th>
+                      <th>UNIT PRICE</th>
+                      <th>AMOUNT</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Array.from({ length: rowCount }).map((_, idx) => {
+                      const item = filledItems[idx];
+                      if (!item) {
+                        return (
+                          <tr key={`empty-${idx}`}>
+                            <td />
+                            <td className="d" />
+                            <td />
+                            <td />
+                            <td />
+                          </tr>
+                        );
+                      }
+                      return (
+                        <tr key={item.id}>
+                          <td>{String(idx + 1).padStart(2, '0')}</td>
+                          <td className="d">{item.desc.trim()}</td>
+                          <td>{pad2(item.qty)}</td>
+                          <td>{item.price === '' ? '' : fmt(item.price)}</td>
+                          <td>{fmt(amountOf(item))}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="inv-total">
+                <div>
+                  <span>TOTAL ({biz.currency})</span>
+                  <span>{fmt(total)}</span>
+                </div>
+              </div>
+
+              <div className="inv-spacer" />
+
+              <div className="inv-foot">
+                <div className="inv-pay">
+                  <h4>PAYMENT METHOD: {biz.bank.method}</h4>
+                  <div>Bank Name: {biz.bank.bank_name}</div>
+                  <div>Branch: {biz.bank.branch}</div>
+                  <div>Account Name: {biz.bank.account_name}</div>
+                  <div>Account Number: {biz.bank.account_number}</div>
+                </div>
+                <div className="inv-sign">
+                  <div className="inv-sign-line" />
+                  <p>Authorized Signature</p>
+                </div>
+              </div>
+              <div className="inv-thanks">Thank you for your business!</div>
+              <div className="inv-bar" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  },
+);

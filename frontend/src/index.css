@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Invoice sheet: exactly A5 (148 x 210 mm = 559 x 794 px) ---------- */
+.inv {
+  width: 559px;
+  height: 794px;
+  background: #fff;
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-align: left;
+}
+.inv > * {
+  flex-shrink: 0;
+}
+.inv-head {
+  background: #1b2f5e;
+  color: #fff;
+  padding: 18px 26px 14px;
+}
+.inv-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.inv-logo {
+  height: 58px;
+  width: auto;
+}
+.inv-brand h2 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  margin: 0;
+}
+.inv-brand p {
+  color: #d9a21b;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  margin: 2px 0 0;
+}
+.inv-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 14px;
+}
+.inv-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+.inv-meta {
+  text-align: right;
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+.inv-meta b {
+  color: #d9a21b;
+  font-weight: 700;
+}
+.inv-stripe {
+  height: 5px;
+  background: #d9a21b;
+}
+.inv-body {
+  padding: 16px 26px 0;
+}
+.inv-billto {
+  color: #1b2f5e;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.inv-line {
+  margin-top: 3px;
+  font-size: 11.5px;
+}
+.inv-val {
+  white-space: pre-line;
+}
+.inv-name {
+  font-weight: 700;
+}
+.inv-blank {
+  display: inline-block;
+  min-width: 180px;
+  height: 1.1em;
+  border-bottom: 1px solid #1a1a1a;
+  vertical-align: bottom;
+}
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: 14px;
+}
+.inv-table th {
+  background: #1b2f5e;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 7px 4px;
+  border: 1px solid #fff;
+}
+.inv-table td {
+  border: 1px solid #b9c5dc;
+  padding: 4px 6px;
+  height: 34px;
+  text-align: center;
+  font-size: 11px;
+  vertical-align: middle;
+}
+.inv-table tbody tr:nth-child(even) td {
+  background: #eef2f8;
+}
+.inv-table td.d {
+  text-align: left;
+  white-space: pre-line;
+}
+.inv-total {
+  display: flex;
+  justify-content: flex-end;
+}
+.inv-total div {
+  width: 290px;
+  background: #1b2f5e;
+  border-left: 6px solid #d9a21b;
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 16px;
+  color: #d9a21b;
+  font-weight: 700;
+  font-size: 14px;
+}
+.inv-foot {
+  padding: 0 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.inv-pay {
+  width: 290px;
+  background: #eef2f8;
+  border: 1px solid #b9c5dc;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+.inv-pay h4 {
+  color: #1b2f5e;
+  font-weight: 700;
+  font-size: 11px;
+  margin: 0 0 4px;
+}
+.inv-sign {
+  width: 190px;
+  text-align: center;
+  font-size: 11px;
+}
+.inv-sign-line {
+  height: 72px;
+  border-bottom: 1px solid #1b2f5e;
+}
+.inv-sign p {
+  margin: 5px 0 0;
+}
+.inv-thanks {
+  padding: 12px 26px;
+  font-size: 11.5px;
+}
+.inv-bar {
+  height: 12px;
+  background: #1b2f5e;
+}
+.inv .inv-spacer {
+  flex: 1 1 auto;
+  flex-shrink: 1;
+  min-height: 8px;
+}
+
+.preview-box {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.preview-scaler {
+  width: 559px;
+  height: 794px;
+  transform-origin: top left;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

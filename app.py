@@ -1,16 +1,17 @@
 """Web Studio – Invoice Generator (Flask backend).
 
 The backend keeps the running invoice number (#0001, #0002, ...) in
-data/counter.json. Everything else (form, live preview, A5 PDF) runs in the browser.
+data/counter.json and serves the compiled TypeScript (React + Vite) UI.
 """
 import json
 import threading
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, request, send_from_directory
 
 BASE_DIR = Path(__file__).resolve().parent
 COUNTER_FILE = BASE_DIR / "data" / "counter.json"
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
 _lock = threading.Lock()
 
 # ---- Edit your business / bank details here --------------------------------
@@ -28,7 +29,7 @@ BUSINESS = {
 }
 # -----------------------------------------------------------------------------
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=str(BASE_DIR / "static"))
 
 
 def _read_next() -> int:
@@ -51,7 +52,20 @@ def _fmt(n: int) -> str:
 
 @app.get("/")
 def index():
-    return render_template("index.html", biz=BUSINESS)
+    return send_from_directory(FRONTEND_DIST, "index.html")
+
+
+@app.get("/<path:path>")
+def frontend_files(path: str):
+    target = FRONTEND_DIST / path
+    if target.is_file():
+        return send_from_directory(FRONTEND_DIST, path)
+    return send_from_directory(FRONTEND_DIST, "index.html")
+
+
+@app.get("/api/config")
+def get_config():
+    return jsonify(BUSINESS)
 
 
 @app.get("/api/next-number")
