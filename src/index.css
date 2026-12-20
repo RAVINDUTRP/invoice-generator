@@ -173,6 +173,17 @@
 .inv-sign-line {
   height: 72px;
   border-bottom: 1px solid #1b2f5e;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+}
+.inv-sign-img {
+  max-height: 68px;
+  max-width: 165px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 .inv-sign p {
   margin: 5px 0 0;
