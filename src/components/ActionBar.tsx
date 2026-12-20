@@ -33,7 +33,7 @@ export function ActionBar({
           <svg className="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor">
             <path d="M10 3a1 1 0 011 1v7.59l2.3-2.3a1 1 0 111.4 1.42l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 111.4-1.42L9 11.59V4a1 1 0 011-1zM4 15a1 1 0 011 1v1h10v-1a1 1 0 112 0v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1a1 1 0 011-1z" />
           </svg>
-          <span>{busy ? 'Preparing PDF…' : 'Download A5 PDF'}</span>
+          <span>{busy ? 'Preparing PDF…' : 'Download PDF'}</span>
         </button>
       </div>
     </div>
