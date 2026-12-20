@@ -5,20 +5,28 @@ interface HeaderProps {
 
 export function Header({ businessName, invoiceNo }: HeaderProps) {
   return (
-    <header className="border-b-4 border-gold bg-navy">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-        <img src="/logo.png" alt={businessName} className="h-9 w-auto sm:h-10" />
+    <header className="border-b-4 border-gold bg-navy shadow-sm">
+      <div className="flex w-full items-center gap-3.5 px-4 py-3 sm:px-6 lg:px-8">
+        <img
+          src="/logo.png"
+          alt={businessName}
+          className="h-10 w-auto shrink-0 sm:h-11"
+        />
         <div className="min-w-0">
-          <h1 className="truncate text-base font-semibold text-white sm:text-lg">
-            Invoice Generator
+          <h1 className="truncate text-lg font-bold tracking-wide text-white sm:text-xl">
+            {businessName}
           </h1>
-          <p className="truncate text-xs text-gold">
-            {businessName} · Graphic design &amp; printing
+          <p className="truncate text-xs font-medium tracking-wide text-gold sm:text-sm">
+            Invoice Generator
           </p>
         </div>
-        <div className="ml-auto shrink-0 text-right">
-          <p className="text-[11px] text-slate-300">Next invoice</p>
-          <p className="text-sm font-semibold text-white">#{invoiceNo}</p>
+        <div className="ml-auto flex shrink-0 items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur-sm">
+          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-300">
+            Next
+          </span>
+          <span className="text-sm font-bold text-gold sm:text-base">
+            #{invoiceNo}
+          </span>
         </div>
       </div>
     </header>
