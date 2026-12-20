@@ -36,7 +36,7 @@ export function CustomerForm({
         <button
           type="button"
           onClick={onClear}
-          className="min-h-[34px] rounded-lg px-2.5 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-navy"
+          className="min-h-[34px] rounded-lg border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-navy"
         >
           Clear form
         </button>
