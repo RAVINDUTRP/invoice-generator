@@ -1,16 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  fetchBusinessConfig,
-  fetchNextNumber,
-  issueInvoiceNumber,
-  revertInvoiceNumber,
-} from './api/invoiceApi';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { ActionBar } from './components/ActionBar';
 import { CustomerForm } from './components/CustomerForm';
 import { Header } from './components/Header';
 import { InvoicePreview } from './components/InvoicePreview';
 import { ItemsForm } from './components/ItemsForm';
-import type { BusinessConfig, InvoiceItem } from './types/invoice';
+import { BUSINESS_CONFIG } from './config/business';
+import type { InvoiceItem } from './types/invoice';
+import {
+  getNextInvoiceNumber,
+  issueInvoiceNumber,
+  revertInvoiceNumber,
+} from './utils/counter';
 import {
   MAX_ITEMS,
   amountOf,
@@ -21,19 +21,6 @@ import {
 } from './utils/format';
 import { exportA5Pdf } from './utils/pdf';
 
-const DEFAULT_BIZ: BusinessConfig = {
-  name: 'WEB STUDIO',
-  tagline: 'GRAPHIC DESIGN & PRINTING',
-  currency: 'LKR',
-  bank: {
-    method: 'BANK TRANSFER',
-    bank_name: 'Hatton National Bank (HNB)',
-    branch: 'Bandaragama',
-    account_name: 'Sandaruwan I D D',
-    account_number: '201020122006',
-  },
-};
-
 type MobileTab = 'form' | 'preview';
 
 interface ToastState {
@@ -42,8 +29,7 @@ interface ToastState {
 }
 
 export function App() {
-  const [biz, setBiz] = useState<BusinessConfig>(DEFAULT_BIZ);
-  const [invoiceNo, setInvoiceNo] = useState('0001');
+  const [invoiceNo, setInvoiceNo] = useState<string>(() => getNextInvoiceNumber());
   const [customerName, setCustomerName] = useState('');
   const [customerAddress, setCustomerAddress] = useState('');
   const [date, setDate] = useState(todayISO);
@@ -61,24 +47,6 @@ export function App() {
     window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToast(null), 3500);
   }, []);
-
-  const loadNumber = useCallback(async () => {
-    try {
-      const next = await fetchNextNumber();
-      setInvoiceNo(next);
-    } catch {
-      // keep current number on transient failure
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchBusinessConfig()
-      .then(setBiz)
-      .catch(() => {
-        // fallback to default config
-      });
-    loadNumber();
-  }, [loadNumber]);
 
   const filledItems = useMemo(() => items.filter(isFilled), [items]);
   const total = useMemo(
@@ -121,8 +89,7 @@ export function App() {
     let issued: string | null = null;
 
     try {
-      const res = await issueInvoiceNumber();
-      issued = res.number;
+      issued = issueInvoiceNumber();
       setInvoiceNo(issued);
 
       // Wait one tick so the issued number renders in the preview DOM before cloning
@@ -134,21 +101,18 @@ export function App() {
     } catch (err) {
       console.error(err);
       if (issued) {
-        await revertInvoiceNumber(issued).catch(() => {});
+        revertInvoiceNumber(issued);
       }
-      showToast(
-        'Could not create the PDF. Check your internet connection and try again.',
-        false,
-      );
+      showToast('Could not create the PDF. Please try again.', false);
     } finally {
       setBusy(false);
-      await loadNumber();
+      setInvoiceNo(getNextInvoiceNumber());
     }
   };
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800">
-      <Header businessName={biz.name} invoiceNo={invoiceNo} />
+      <Header businessName={BUSINESS_CONFIG.name} invoiceNo={invoiceNo} />
 
       {/* Mobile / Tablet view switcher */}
       <div className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 px-4 py-2 backdrop-blur lg:hidden">
@@ -193,7 +157,7 @@ export function App() {
 
           <ItemsForm
             items={items}
-            currency={biz.currency}
+            currency={BUSINESS_CONFIG.currency}
             total={total}
             onUpdateItem={handleUpdateItem}
             onRemoveItem={handleRemoveItem}
@@ -215,7 +179,7 @@ export function App() {
         >
           <InvoicePreview
             ref={invoiceRef}
-            biz={biz}
+            biz={BUSINESS_CONFIG}
             invoiceNo={invoiceNo}
             date={date}
             customerName={customerName}
@@ -229,7 +193,7 @@ export function App() {
       </main>
 
       <ActionBar
-        currency={biz.currency}
+        currency={BUSINESS_CONFIG.currency}
         totalLabel={fmt(total)}
         busy={busy}
         disabled={busy || overflow || filledItems.length === 0}

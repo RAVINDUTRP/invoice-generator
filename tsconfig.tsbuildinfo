@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/actionbar.tsx","./src/components/customerform.tsx","./src/components/header.tsx","./src/components/invoicepreview.tsx","./src/components/itemsform.tsx","./src/config/business.ts","./src/types/invoice.ts","./src/utils/counter.ts","./src/utils/format.ts","./src/utils/pdf.ts"],"version":"5.9.3"}

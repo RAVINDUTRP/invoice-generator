@@ -87,7 +87,7 @@ export const InvoicePreview = forwardRef<HTMLDivElement, InvoicePreviewProps>(
             <div ref={setInvoiceRef} className="inv">
               <div className="inv-head">
                 <div className="inv-top">
-                  <img className="inv-logo" src="/static/img/logo.png" alt={biz.name} />
+                  <img className="inv-logo" src="/logo.png" alt={biz.name} />
                   <div className="inv-brand">
                     <h2>{biz.name}</h2>
                     <p>{biz.tagline}</p>
