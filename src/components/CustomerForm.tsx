@@ -10,7 +10,7 @@ interface CustomerFormProps {
 }
 
 const inputCls =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base sm:text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy/20';
+  'w-full rounded-xl border border-slate-200 bg-slate-50/40 px-3.5 py-2.5 text-base sm:text-sm outline-none transition-colors focus:border-navy focus:bg-white focus:ring-2 focus:ring-navy/15';
 
 export function CustomerForm({
   name,
@@ -23,31 +23,42 @@ export function CustomerForm({
   onClear,
 }: CustomerFormProps) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-base font-semibold text-navy">Customer</h2>
+    <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
+      <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="flex items-center gap-2">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-navy/10 text-navy">
+            <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" />
+            </svg>
+          </span>
+          <h2 className="text-base font-semibold text-navy">Customer Details</h2>
+        </div>
         <button
           type="button"
           onClick={onClear}
-          className="min-h-[36px] px-1 text-sm font-medium text-slate-500 underline-offset-2 hover:text-navy hover:underline"
+          className="min-h-[34px] rounded-lg border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-navy"
         >
           Clear form
         </button>
       </div>
-      <div className="space-y-3">
+
+      <div className="space-y-3.5">
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-slate-700">Customer name</span>
+          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600">
+            Customer name
+          </span>
           <input
             type="text"
             autoComplete="off"
             value={name}
             onChange={(e) => onNameChange(e.target.value)}
-            placeholder="e.g. සී / ස කොළමැදිරිය සර්වෝදය ශ්‍රමදාන සමිතිය"
+            placeholder="e.g. ABC Trading (Pvt) Ltd"
             className={inputCls}
           />
         </label>
+
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-slate-700">
+          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600">
             Contact / address
           </span>
           <textarea
@@ -58,18 +69,23 @@ export function CustomerForm({
             className={`${inputCls} resize-none`}
           />
         </label>
-        <div className="grid grid-cols-2 gap-3">
+
+        <div className="grid grid-cols-2 gap-3.5">
           <label className="block">
-            <span className="mb-1 block text-sm font-medium text-slate-700">Invoice no</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Invoice no
+            </span>
             <input
               type="text"
               readOnly
               value={`#${invoiceNo}`}
-              className="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-3 py-2.5 text-base font-semibold text-slate-600 sm:text-sm"
+              className="w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-base font-semibold text-slate-600 sm:text-sm"
             />
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm font-medium text-slate-700">Date</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Date
+            </span>
             <input
               type="date"
               value={date}

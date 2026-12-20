@@ -69,17 +69,27 @@ export const InvoicePreview = forwardRef<HTMLDivElement, InvoicePreviewProps>(
     const trimmedAddress = customerAddress.trim();
 
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-base font-semibold text-navy">Preview</h2>
-          <span className="text-xs text-slate-500">A5 · 148 × 210 mm</span>
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5">
+        <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="flex items-center gap-2">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-navy/10 text-navy">
+              <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm1 3h10v2H5V6zm0 4h10v1H5v-1zm0 3h6v1H5v-1z" />
+              </svg>
+            </span>
+            <h2 className="text-base font-semibold text-navy">Live Preview</h2>
+          </div>
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+            A5 · 148 × 210 mm
+          </span>
         </div>
 
-        <div
-          ref={boxRef}
-          className="preview-box rounded-md ring-1 ring-slate-200"
-          style={{ height: `${INV_H * scale}px` }}
-        >
+        <div className="rounded-xl bg-slate-100/80 p-2 sm:p-3">
+          <div
+            ref={boxRef}
+            className="preview-box rounded-lg bg-white shadow-md ring-1 ring-slate-200/80"
+            style={{ height: `${INV_H * scale}px` }}
+          >
           <div
             className="preview-scaler"
             style={{ transform: `scale(${scale})` }}
@@ -193,6 +203,7 @@ export const InvoicePreview = forwardRef<HTMLDivElement, InvoicePreviewProps>(
               <div className="inv-bar" />
             </div>
           </div>
+        </div>
         </div>
       </div>
     );
