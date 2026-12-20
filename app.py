@@ -4,6 +4,7 @@ The backend keeps the running invoice number (#0001, #0002, ...) in
 data/counter.json and serves the compiled TypeScript (React + Vite) UI.
 """
 import json
+import os
 import threading
 from pathlib import Path
 
@@ -98,5 +99,6 @@ def revert_number():
 
 
 if __name__ == "__main__":
-    # host 0.0.0.0 lets you test from a phone on the same Wi-Fi: http://<PC-IP>:5000
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5001))
+    debug = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
+    app.run(host="0.0.0.0", port=port, debug=debug)
