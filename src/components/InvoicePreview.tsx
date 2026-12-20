@@ -195,7 +195,13 @@ export const InvoicePreview = forwardRef<HTMLDivElement, InvoicePreviewProps>(
                   <div>Account Number: {biz.bank.account_number}</div>
                 </div>
                 <div className="inv-sign">
-                  <div className="inv-sign-line" />
+                  <div className="inv-sign-line">
+                    <img
+                      src="/signature.png"
+                      alt="Authorized Signature"
+                      className="inv-sign-img"
+                    />
+                  </div>
                   <p>Authorized Signature</p>
                 </div>
               </div>

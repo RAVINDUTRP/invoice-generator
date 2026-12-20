@@ -1,3 +1,5 @@
+import { formatInvoiceNumber, getNextInvoiceNumber } from '../utils/counter';
+
 interface CustomerFormProps {
   name: string;
   address: string;
@@ -6,6 +8,7 @@ interface CustomerFormProps {
   onNameChange: (value: string) => void;
   onAddressChange: (value: string) => void;
   onDateChange: (value: string) => void;
+  onInvoiceNoChange: (value: string) => void;
   onClear: () => void;
 }
 
@@ -20,8 +23,18 @@ export function CustomerForm({
   onNameChange,
   onAddressChange,
   onDateChange,
+  onInvoiceNoChange,
   onClear,
 }: CustomerFormProps) {
+  const handleInvoiceBlur = () => {
+    const digits = invoiceNo.replace(/\D/g, '');
+    if (!digits) {
+      onInvoiceNoChange(getNextInvoiceNumber());
+      return;
+    }
+    const parsed = Math.max(1, parseInt(digits, 10));
+    onInvoiceNoChange(formatInvoiceNumber(parsed));
+  };
   return (
     <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
@@ -75,12 +88,20 @@ export function CustomerForm({
             <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600">
               Invoice no
             </span>
-            <input
-              type="text"
-              readOnly
-              value={`#${invoiceNo}`}
-              className="w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-base font-semibold text-slate-600 sm:text-sm"
-            />
+            <div className="relative flex items-center">
+              <span className="pointer-events-none absolute left-3.5 text-base font-semibold text-slate-400 sm:text-sm">
+                #
+              </span>
+              <input
+                type="text"
+                inputMode="numeric"
+                value={invoiceNo}
+                onChange={(e) => onInvoiceNoChange(e.target.value.replace(/\D/g, ''))}
+                onBlur={handleInvoiceBlur}
+                placeholder="0001"
+                className={`${inputCls} pl-7 font-semibold text-navy`}
+              />
+            </div>
           </label>
           <label className="block">
             <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600">
