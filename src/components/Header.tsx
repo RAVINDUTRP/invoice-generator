@@ -20,11 +20,12 @@ export function Header({ businessName, invoiceNo }: HeaderProps) {
             Invoice Generator
           </p>
         </div>
-        <div className="ml-auto flex shrink-0 items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur-sm">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-300">
-            Next
+        <div className="ml-auto flex shrink-0 items-center gap-2.5 rounded-xl border border-white/15 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
+          <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-300">
+            Invoice No
           </span>
-          <span className="text-sm font-bold text-gold sm:text-base">
+          <span className="h-4 w-px bg-white/20" />
+          <span className="text-sm font-bold tracking-wide text-gold sm:text-base">
             #{invoiceNo}
           </span>
         </div>
