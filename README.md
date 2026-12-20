@@ -13,11 +13,11 @@ Open **http://localhost:5173** (or use the network URL printed by Vite to test f
 ```bash
 npm run build
 ```
-Outputs static files to `dist/`.
+Outputs static files to `out/`.
 
 ## Deploy to Netlify
 - **Build command:** `npm run build`
-- **Publish directory:** `dist`
+- **Publish directory:** `out`
 - Configured automatically via [netlify.toml](netlify.toml).
 
 ## Notes
